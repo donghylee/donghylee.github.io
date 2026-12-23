@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark" data-accent="green">
+<html lang="ko" data-theme="light" data-accent="vermilion">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 <script>
   // 저장해 둔 화면 모드·포인트 색을 그리기 전에 적용해 깜빡임을 막음
   try {
-    const t = localStorage.getItem('theme'), a = localStorage.getItem('accent');
+    const t = localStorage.getItem('theme2'), a = localStorage.getItem('accent2'); // 기본을 흰 바탕·다홍으로 바꾸며 예전 저장값은 무시
     if (t) document.documentElement.dataset.theme = t;
     if (a) document.documentElement.dataset.accent = a;
   } catch (e) {}
@@ -20,6 +20,7 @@
   :root { --font: 'Noto Sans KR', system-ui, sans-serif; --display: 'Archivo Black', 'Noto Sans KR', sans-serif; --hand: 'Noto Sans KR', sans-serif; --wrap: 1180px; }
   [data-theme="dark"]  { --bg: #1d1d1f; --bg2: #262629; --fg: #f1f0ec; --muted: #a3a29d; --line: #3a3a3e; --card: #262629; }
   [data-theme="light"] { --bg: #ffffff; --bg2: #f4f4f1; --fg: #18181a; --muted: #5d5d63; --line: #e2e2dd; --card: #ffffff; }
+  [data-accent="vermilion"] { --accent: #ff4b1f; --on-accent: #111; }
   [data-accent="blue"]   { --accent: #3d6bff; --on-accent: #fff; }
   [data-accent="green"]  { --accent: #4fcf6a; --on-accent: #111; }
   [data-accent="yellow"] { --accent: #ffb800; --on-accent: #111; }
@@ -229,6 +230,7 @@
   </nav>
   <div class="tools">
     <div class="swatches" role="group" aria-label="포인트 색 고르기">
+      <button data-c="vermilion" style="background:#ff4b1f" aria-label="다홍"></button>
       <button data-c="blue" style="background:#3d6bff" aria-label="파랑"></button>
       <button data-c="green" style="background:#4fcf6a" aria-label="초록"></button>
       <button data-c="yellow" style="background:#ffb800" aria-label="노랑"></button>
@@ -453,7 +455,7 @@
   const swatches = document.querySelectorAll('.swatches button');
   const markAccent = () => swatches.forEach(b => b.setAttribute('aria-pressed', b.dataset.c === root.dataset.accent));
   swatches.forEach(b => b.addEventListener('click', () => {
-    root.dataset.accent = b.dataset.c; save('accent', b.dataset.c); markAccent();
+    root.dataset.accent = b.dataset.c; save('accent2', b.dataset.c); markAccent();
     accent = getComputedStyle(root).getPropertyValue('--accent').trim();
   }));
   markAccent();
@@ -461,7 +463,7 @@
   // 밝게 / 어둡게
   const mode = document.getElementById('mode');
   const markMode = () => { const dark = root.dataset.theme === 'dark'; mode.textContent = dark ? '밝게' : '어둡게'; mode.setAttribute('aria-label', dark ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기'); };
-  mode.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; save('theme', root.dataset.theme); markMode(); });
+  mode.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; save('theme2', root.dataset.theme); markMode(); });
   markMode();
   if (!canDrag) document.querySelectorAll('.drag-only').forEach(el => el.remove());
 
