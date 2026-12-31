@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이동형 · 주니어 풀스택 개발자 포트폴리오</title>
 <meta name="description" content="화면부터 서버, 데이터베이스, 머신러닝, 배포까지 직접 만들고 확인해 온 다섯 개의 프로젝트">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://donghylee.github.io/">
+<meta property="og:title" content="이동형 · 주니어 풀스택 개발자 포트폴리오">
+<meta property="og:description" content="화면부터 서버, 데이터베이스, 머신러닝, 배포까지 직접 만들고 확인해 온 다섯 개의 프로젝트">
+<meta property="og:image" content="https://donghylee.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,14 +46,24 @@
   img { max-width: 100%; display: block; }
   a { color: inherit; }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
-  .hl { background: var(--accent); color: var(--on-accent); padding: 0 .25em; }
+  .hl { display: inline-block; line-height: 1; padding: .05em .25em .15em; /* 글자 위아래 여백을 같게: 이 글꼴은 글꼴 상자 위쪽이 넓어 글자가 아래로 처져 보임 */
+    background: var(--glass-bg); color: var(--on-accent); border-radius: .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge), 0 12px 26px -14px color-mix(in srgb, var(--accent) 70%, transparent); }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
   /* 화면 테두리 띠 */
-  :root { --bw: 34px; }
+  :root { --bw: 34px;
+    /* 글래스모피즘 공통 재료: 포인트 색 반투명 + 뒤 흐림 + 흰 가장자리 */
+    --glass-bg: linear-gradient(145deg, color-mix(in srgb, var(--accent) 62%, rgba(255,255,255,.75)) 0%, color-mix(in srgb, var(--accent) 80%, transparent) 50%, color-mix(in srgb, var(--accent) 62%, transparent) 100%);
+    --glass-blur: blur(14px) saturate(170%);
+    --glass-edge: inset 0 0 0 1.5px rgba(255,255,255,.55), inset 0 2px 1px rgba(255,255,255,.45); }
   .frame { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
-  .frame::before { content: ""; position: absolute; inset: 0; border: var(--bw) solid color-mix(in srgb, var(--fg) 7%, transparent); }
-  .frame i { position: absolute; overflow: hidden; white-space: nowrap; background: var(--accent); color: var(--on-accent); font: 400 14px/var(--bw) var(--display); letter-spacing: .16em; font-style: normal; }
+  /* 띠가 지나가는 테두리 길: 뒤로 지나가는 내용을 흐리게 가리는 불투명 유리(가운데는 마스크로 뚫음) */
+  .frame::before { content: ""; position: absolute; inset: 0; padding: var(--bw);
+    background: color-mix(in srgb, var(--bg) 62%, transparent); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 8%, transparent); }
+  .frame i { position: absolute; overflow: hidden; white-space: nowrap; background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); color: var(--on-accent); font: 400 14px/var(--bw) var(--display); letter-spacing: .16em; font-style: normal; }
   .frame .t { top: 0; left: 0; height: var(--bw); width: calc(var(--p1, 0) * 100%); }
   .frame .r { top: 0; right: 0; width: var(--bw); height: calc(var(--p2, 0) * 100%); writing-mode: vertical-rl; }
   .frame .b { bottom: 0; right: 0; height: var(--bw); width: calc(var(--p3, 0) * 100%); direction: rtl; }
@@ -64,9 +83,24 @@
 
   /* 물리 도형 무대 (Matter.js가 canvas에 그림) */
   .world { position: absolute; }
-  .world canvas { width: 100%; height: 100%; display: block; }
+  .world canvas { position: relative; width: 100%; height: 100%; display: block; } /* 유리 판(.glass) 위에 큰 그림이 오도록 */
   .world .label { position: absolute; left: 0; top: 0; text-align: center; color: var(--on-accent); opacity: 0; transition: opacity .6s; pointer-events: none; }
   .world .label.show { opacity: 1; }
+  /* 글래스모피즘: 도형을 캔버스 대신 반투명 유리 판으로 그려 뒤의 글자·그림이 흐리게 비침 */
+  .glass { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .4s; will-change: transform; border-radius: 14%;
+    background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    border: 1.5px solid rgba(255,255,255,.6);
+    box-shadow: inset 0 2px 1px rgba(255,255,255,.55), inset 0 -24px 48px -28px rgba(0,0,0,.28), 0 26px 50px -20px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(110% 65% at 22% 0%, rgba(255,255,255,.42), rgba(255,255,255,0) 62%); }
+  .glass.show { opacity: 1; }
+  .glass.circle { border-radius: 50%; }
+  .glass.diamond { border-radius: 10%; }
+  /* 삼각형은 모서리·가장자리를 살리려고 SVG로 그림(clip-path는 테두리·그림자를 잘라 버림) */
+  .glass.triangle { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; filter: drop-shadow(0 12px 16px color-mix(in srgb, var(--accent) 45%, transparent)); }
+  .glass.triangle::before { display: none; }
+  .glass.triangle svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .glass.big { -webkit-backdrop-filter: none; backdrop-filter: none; } /* 큰 그림 도형은 테두리만 보이므로 흐림 계산을 아낌 */
+  .label.say { text-shadow: 0 1px 2px rgba(0,0,0,.18); }
   .label .k { font: 400 13px var(--display); letter-spacing: .14em; }
   .label .t { font: 400 clamp(30px, 4.4vw, 64px)/1.05 var(--display); letter-spacing: -.02em; margin: 6px 0; }
   .label .s { font-weight: 700; font-size: clamp(15px, 1.4vw, 19px); }
@@ -83,7 +117,10 @@
   .marquee { overflow: hidden; white-space: nowrap; margin: 56px 0 24px; position: relative; z-index: 0; }
   .marquee .track { display: inline-flex; animation: flow 28s linear infinite; }
   .marquee span { font: 400 clamp(64px, 11vw, 168px)/1 var(--display); letter-spacing: -.02em; padding-right: .3em; text-transform: uppercase; }
-  .marquee span i { font-style: normal; color: var(--accent); }
+  /* 움직이는 큰 글자의 • 를 유리 구슬로: 글자는 숨기고 같은 자리에 둥근 유리 판을 그림 */
+  .marquee span i { display: inline-block; width: .36em; height: .36em; vertical-align: .18em; margin: 0 .04em; border-radius: 50%; color: transparent; overflow: hidden; text-indent: -99em; font-style: normal;
+    background: radial-gradient(80% 60% at 30% 18%, rgba(255,255,255,.6), rgba(255,255,255,0) 60%), var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-edge), 0 .06em .16em -.04em color-mix(in srgb, var(--accent) 65%, transparent); }
   .strip { margin: 0; padding: 70px 0 10px; }
   .strip span { font-size: clamp(56px, 9vw, 140px); }
   .strip.rev .track { animation-direction: reverse; }
@@ -141,7 +178,7 @@
   .skills .chips { justify-content: center; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; font-size: 13px; }
-  .chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; }
+  .chip.on { background: var(--glass-bg); color: var(--on-accent); border-color: rgba(255,255,255,.6); box-shadow: inset 0 2px 1px rgba(255,255,255,.45), 0 8px 18px -10px color-mix(in srgb, var(--accent) 70%, transparent); font-weight: 700; }
   .next { max-width: 1124px; margin: 72px auto 0; border-top: 4px solid var(--accent); padding: 62px 0 0; font-size: 19px; }
   .next b { color: var(--accent); margin-right: 6px; }
 
@@ -154,7 +191,7 @@
   .bigword { position: absolute; left: 0; right: 0; bottom: 4vh; z-index: 0; text-align: center; white-space: nowrap; pointer-events: none; font: 400 clamp(110px, 22vw, 360px)/.8 var(--display); letter-spacing: -.04em; color: color-mix(in srgb, var(--fg) 16%, transparent); }
   .stage .cap { position: absolute; left: calc(var(--bw) + 18px); bottom: calc(var(--bw) + 14px); z-index: 2; color: var(--muted); font-size: 14px; }
   /* 화면보다 큰 도형 안에서 전체 페이지 캡처가 천천히 위아래로 흐름 */
-  .stage.giant { width: var(--gw, 104vh); } /* 칸 폭을 도형 크기에 거의 맞춰 다음 설명 도형과의 빈 공간을 줄임 */
+  .stage.giant { width: min(var(--gw, 104vh), 100vw); } /* 칸 폭을 도형 크기에 거의 맞춰 다음 설명 도형과의 빈 공간을 줄임 */
   .pagesrc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* 작은 도형 위의 설명 */
   .stage.mini { width: 76vh; }
@@ -181,7 +218,7 @@
   .stage .go { position: absolute; right: calc(var(--bw) + 18px); bottom: calc(var(--bw) + 14px); color: var(--muted); font-size: 14px; }
 
   /* 포스트잇과 테이프 붙인 캡처 */
-  .note { flex: none; width: 300px; min-height: 280px; padding: 26px 24px 22px; color: #2a2a2a; background: color-mix(in srgb, var(--accent) 22%, #fff8d6); box-shadow: 0 14px 24px -10px rgba(0,0,0,.45); rotate: var(--r, -2deg); opacity: 0; transform: translateY(-50px) scale(1.12); transition: opacity .45s, transform .5s cubic-bezier(.3,1.5,.5,1); }
+  .note { flex: none; width: 300px; min-height: 280px; padding: 26px 24px 22px; color: #2a2a2a; background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 14%, rgba(255,255,255,.9)), color-mix(in srgb, var(--accent) 28%, rgba(255,248,230,.74))); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1.5px solid rgba(255,255,255,.75); border-radius: 16px; box-shadow: inset 0 2px 1px rgba(255,255,255,.7), 0 18px 34px -14px color-mix(in srgb, var(--accent) 55%, rgba(0,0,0,.35)); rotate: var(--r, -2deg); opacity: 0; transform: translateY(-50px) scale(1.12); transition: opacity .45s, transform .5s cubic-bezier(.3,1.5,.5,1); }
   .note.stuck, .tape.stuck { opacity: 1; transform: none; }
   .note h3 { font: 900 21px/1.3 var(--font); margin: 0 0 10px; }
   .note p, .note li { font-size: 15.5px; line-height: 1.55; margin: 0; }
@@ -192,17 +229,17 @@
   .note .num { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
   .note .num b { display: block; font: 400 28px/1.1 var(--display); }
   .note .num span { font-size: 13px; }
-  .note .btn { border-color: #2a2a2a; color: #2a2a2a; }
+  .note .btn { border-color: #2a2a2a; color: #2a2a2a; border-radius: 10px; } /* 다른 링크 버튼과 같은 둥근 모서리 */
   .note:nth-of-type(3n+1) { --r: -2.5deg; } .note:nth-of-type(3n+2) { --r: 1.8deg; } .note:nth-of-type(3n) { --r: -1deg; }
   .tape { flex: none; position: relative; margin: 0; display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--fg); box-shadow: 8px 8px 0 var(--accent); rotate: var(--r, 2deg); opacity: 0; transform: translateY(-50px) scale(1.08); transition: opacity .45s, transform .5s cubic-bezier(.3,1.5,.5,1); }
-  .tape::before { content: attr(data-tag); position: absolute; top: -18px; right: -22px; z-index: 2; padding: 6px 22px 6px 12px; background: var(--accent); color: var(--on-accent); font: 400 12px var(--display); letter-spacing: .06em; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); rotate: -10deg; }
+  .tape::before { content: attr(data-tag); position: absolute; top: -18px; right: -22px; z-index: 2; padding: 6px 22px 6px 12px; background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--on-accent); font: 400 12px var(--display); letter-spacing: .06em; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); rotate: -10deg; }
   .tape img { height: 52vh; width: auto; max-width: none; }
   .tape.wide img { height: 46vh; }
   .tape figcaption { order: -1; display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 4px 12px; border-bottom: 2px solid var(--fg); background: var(--bg2); color: var(--fg); font: 700 12px var(--font); letter-spacing: .02em; }
   .tape figcaption::after { content: "—"; }
   .tape:nth-of-type(odd) { --r: 2deg; } .tape:nth-of-type(even) { --r: -1.5deg; }
   .btn { display: inline-block; border: 2px solid var(--fg); padding: 5px 14px; font-weight: 700; font-size: 14px; text-decoration: none; margin: 12px 8px 0 0; }
-  .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn:hover { background: var(--glass-bg); border-color: var(--accent); color: var(--on-accent); }
 
   /* 삼각형 구역: 작은 프로젝트는 세로 포스트잇 */
   .tri .stage { width: 100%; height: 80vh; }
@@ -213,11 +250,10 @@
 
   footer { background: var(--bg); color: var(--fg); padding: 0 0 calc(var(--bw) + 90px); overflow: hidden; border-top: 1px solid var(--line); }
   footer .marquee { margin: 0 0 64px; padding-top: 56px; }
-  footer .marquee span i { color: var(--accent); }
   footer .contact { display: flex; gap: 32px 30px; flex-wrap: wrap; font-size: 15px; }
   footer .contact { align-items: center; justify-content: center; text-align: center; }
   footer .contact b { display: block; font: 700 13px var(--font); letter-spacing: .06em; color: var(--accent); margin-bottom: 8px; }
-  .tag { display: inline-block; padding: 10px 34px 10px 18px; background: var(--accent); color: var(--on-accent) !important; font: 400 15px var(--display); letter-spacing: .04em; text-decoration: none !important; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+  .tag { display: inline-block; padding: 10px 34px 10px 18px; background: radial-gradient(90% 70% at 20% 0%, rgba(255,255,255,.4), transparent 65%), var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--on-accent) !important; font: 400 15px var(--display); letter-spacing: .04em; text-decoration: none !important; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
   footer a { text-decoration: none; }
   footer a:hover { text-decoration: underline; }
 
@@ -242,7 +278,6 @@
     .stats { gap: 22px; margin-top: 44px; } .stats b { font-size: 32px; }
     .hero p { font-size: 15px; } .hero p br { display: none; }
     .bigword { font-size: 24vw; }
-    .stage.giant { width: 120vw; }
     .label .m { white-space: normal; width: 92%; left: 0; translate: none; margin: 2vh auto 0; font-size: 12px; }
     .say .num.three { grid-template-columns: 1fr; gap: 5px; } .say .num.three > div { padding: 4px 10px; display: flex; align-items: center; gap: 10px; text-align: left; }
     .say .num b { font-size: 18px; min-width: 3.2em; text-align: center; } .say .num.three span { font-size: 10.5px; margin-top: 0; } /* 모바일: 숫자 옆에 설명을 붙여 상자를 납작하게 */
@@ -257,6 +292,12 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="glassFill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" style="stop-color: color-mix(in srgb, var(--accent) 60%, #fff); stop-opacity: .92"/>
+    <stop offset=".5" style="stop-color: var(--accent); stop-opacity: .82"/>
+    <stop offset="1" style="stop-color: var(--accent); stop-opacity: .64"/>
+  </linearGradient></defs></svg>
 
 <div class="frame" aria-hidden="true"><i class="t">LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp;</i><i class="r">LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp;</i><i class="b">LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp;</i><i class="l">LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp; LEE DONG HYUNG &nbsp;•&nbsp; JUNIOR FULL STACK DEVELOPER &nbsp;•&nbsp; PORTFOLIO &nbsp;•&nbsp;</i></div>
 
@@ -315,7 +356,7 @@
       </div>
       <div class="stats">
         <div><b>5</b><span>프로젝트 · 개인 2 · 팀 3</span></div>
-        <div><b>~390</b><span>본인 커밋 · 5개 저장소 합계</span></div>
+        <div><b>~430</b><span>본인 커밋 · 5개 저장소 합계</span></div>
         <div><b>~60%</b><span>GATE_4 참여도 · 커밋 기준</span></div>
         <div><b>1</b><span>실제 운영 중인 개인 서비스</span></div>
       </div>
@@ -360,7 +401,7 @@
         <figure data-tag="PLAN:J" class="tape"><img src="img/pj_r3.jpg" alt="여러 날 여행 저장 화면"><figcaption>여러 날 여행으로 저장</figcaption></figure>
         <figure data-tag="PLAN:J" class="tape"><img src="img/pj_r4.jpg" alt="커뮤니티 피드 화면"><figcaption>커뮤니티 · 팔로잉 피드</figcaption></figure>
         <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>혼자 만들어도<br>무너지지 않게</h3><p>기능이 늘수록 예전 기능이 깨지기 쉬워서, 자주 깨지던 부분마다 검사 스크립트를 만들어 두고 배포 전에 돌립니다.</p></div></div></div>
-        <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>직접 써 보기</h3><p class="one">React · TypeScript · Supabase · PWA · Vercel · 커밋 94</p><div class="btns"><a class="btn" href="https://trabel-1.vercel.app" target="_blank" rel="noopener">서비스 열기 ↗</a><a class="btn" href="https://github.com/donghylee/trabel_1" target="_blank" rel="noopener">GitHub ↗</a></div></div></div></div>
+        <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>직접 써 보기</h3><p class="one">React · TypeScript · Supabase · PWA · Vercel · 커밋 99</p><div class="btns"><a class="btn" href="https://trabel-1.vercel.app" target="_blank" rel="noopener">서비스 열기 ↗</a><a class="btn" href="https://github.com/donghylee/trabel_1" target="_blank" rel="noopener">GitHub ↗</a></div></div></div></div>
       </div>
     </div>
   </section>
@@ -383,13 +424,12 @@
             <canvas aria-hidden="true"></canvas>
             <img class="pagesrc" src="img/gate_full.jpg" alt="ESCAPE 인트로 영상, 로그인, 로비, 고리 챗봇, 3번 방 장면과 결말을 이어 붙인 전체 모습">
           </div>
-          <div class="cap">전체 흐름 · 인트로 영상부터 로비, 3번 방 결말까지</div>
         </div>
         <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>프로젝트</h3><p>네 명이 방을 하나씩 맡아 만든 웹 방탈출 게임입니다. 로그인한 뒤 로비에서 방을 고르면, 방마다 AI 인물과 대화하며 단서를 풀어 탈출합니다. 실시간 채팅, 점수·랭킹, 휴대폰 앱 설치까지 갖추고 실제로 배포했습니다.</p></div></div></div>
         <figure data-tag="GATE_4" class="tape wide"><img src="img/gate_login.jpg" alt="ESCAPE 로그인 화면"><figcaption>로그인 · 게스트로 시작</figcaption></figure>
         <figure data-tag="GATE_4" class="tape wide"><img src="img/gate_lobby.jpg" alt="ESCAPE 로비 방 선택 화면"><figcaption>로비 · 방 선택</figcaption></figure>
         <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>내가 맡은 일</h3><ul><li>3번 방 「붉은 댕기」 기획부터 게임까지</li><li>메인 페이지(로비) 프론트엔드</li><li>FastAPI 백엔드 · 로그인 · 점수 저장</li><li>안내 챗봇 「고리」</li><li>인트로 영상 제작 (16:9 · 9:16)</li></ul></div></div></div>
-        <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>참여도</h3><div class="num three"><div><b>~60%</b><span>커밋 기준 참여도<br>(병합 제외 67%)</span></div><div><b>154</b><span>본인 커밋<br>(전체 264)</span></div><div><b>1 / 4</b><span>직접 만든 방<br>(3번 방)</span></div></div></div></div></div>
+        <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>참여도</h3><div class="num three"><div><b>~60%</b><span>커밋 기준 참여도<br>(병합 제외 66%)</span></div><div><b>183</b><span>본인 커밋<br>(전체 313)</span></div><div><b>1 / 4</b><span>직접 만든 방<br>(3번 방)</span></div></div></div></div></div>
         <figure data-tag="GATE_4" class="tape wide"><img src="img/gate_room3_play.jpg" alt="3번 방 붉은 댕기 게임 화면"><figcaption>3번 방 「붉은 댕기」</figcaption></figure>
         <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>3번 방 「붉은 댕기」</h3><p>조선 고택을 무대로 한 공포 탈출 방입니다. 장소를 눌러 옮겨 다니며 단서를 찾고, 대본형 AI 「연화 아씨」와 대화합니다. 참 결말과 보통 결말이 나뉘고, 남은 시간·힌트·오답으로 점수를 매깁니다.</p></div></div></div>
         <figure data-tag="GATE_4" class="tape wide"><img src="img/gate_room3_intro.jpg" alt="3번 방 도입 장면"><figcaption>3번 방 · 도입 장면</figcaption></figure>
@@ -518,6 +558,12 @@
   // shortcut: 무대 크기는 처음 열 때 한 번만 정함, 창 크기를 바꾸면 새로고침해야 맞음
   const { Engine, Render, Runner, Bodies, Body, Composite, Mouse, MouseConstraint, Events } = Matter;
   const LONG = 80; // 이 글자 수(공백 제외)를 넘는 설명은 네모에 담음
+  // 둥근 삼각형(유리 판용): 꼭짓점마다 변 길이의 16% 앞에서 꺾어 곡선으로 이음. 꼭짓점은 Matter 삼각형과 같은 자리
+  const TRI = (() => {
+    const T = [[75, 93.3], [0, 50], [75, 6.7]], k = .16, at = (a, b) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    return T.map((v, i) => `${i ? 'L' : 'M'}${at(v, T[(i + 2) % 3])} Q${v} ${at(v, T[(i + 1) % 3])}`).join(' ') + ' Z';
+  })();
+  const ROUND = { square: .14, diamond: .1 }; // 유리 판 모서리 둥글기(한 변 대비), CSS .glass 와 같게
   const sizeOf = (s, w, h) => Math.min(s.size * Math.min(w, h), w * .96); // 벽 사이에 들어가야 물리가 깨지지 않음
   function makeBody(s, w, h) {
     const size = sizeOf(s, w, h), x = s.x * w, y = -size;
@@ -531,16 +577,23 @@
     return b;
   }
   // 전체 페이지 그림: 도형보다 조금 안쪽으로 도형 모양대로 잘라, 위아래로 천천히 흘러가게 그림
-  function drawPage(ctx, b, img) {
+  function drawPage(ctx, b, img, round) {
     const k = .92, cx = b.position.x, cy = b.position.y;
-    const bw = (b.bounds.max.x - b.bounds.min.x) * k, bh = (b.bounds.max.y - b.bounds.min.y) * k;
+    // 원의 bounds는 다각형 근사라 지름보다 조금 작아 그림 양옆이 평평하게 잘렸음 → 원은 반지름으로 폭을 잼
+    const bw = (b.circleRadius ? 2 * b.circleRadius : b.bounds.max.x - b.bounds.min.x) * k, bh = (b.circleRadius ? 2 * b.circleRadius : b.bounds.max.y - b.bounds.min.y) * k;
     const dh = img.naturalHeight * bw / img.naturalWidth, room = Math.max(0, dh - bh);
     const p = reduce ? 0 : (1 - Math.cos(performance.now() / 26000 * 2 * Math.PI)) / 2;
     ctx.save();
     ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
     ctx.beginPath();
     if (b.circleRadius) ctx.arc(cx, cy, b.circleRadius * k, 0, Math.PI * 2);
-    else b.vertices.forEach((v, j) => ctx[j ? 'lineTo' : 'moveTo'](cx + (v.x - cx) * k, cy + (v.y - cy) * k));
+    else { // 네모·마름모는 유리 판처럼 모서리를 둥글게
+      const pts = b.vertices.map(v => ({ x: cx + (v.x - cx) * k, y: cy + (v.y - cy) * k }));
+      const side = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) / k; // 바깥 유리 판 한 변
+      const r = side * round - side * (1 - k) / 2, last = pts.at(-1); // 바깥 둥글기에서 띠 두께만큼 뺀 같은 중심 곡선 → 띠 두께가 모서리에서도 같음
+      ctx.moveTo((pts[0].x + last.x) / 2, (pts[0].y + last.y) / 2);
+      pts.forEach((p, j) => { const n = pts[(j + 1) % pts.length]; ctx.arcTo(p.x, p.y, n.x, n.y, r); });
+    }
     ctx.closePath(); ctx.clip();
     ctx.drawImage(img, cx - bw / 2, cy - bh / 2 - p * room, bw, dh);
     ctx.restore();
@@ -582,13 +635,22 @@
       const el = labels[s.label];
       if (el && el.classList.contains('say')) el.style.width = sizeOf(s, w, h) * { circle: .68, diamond: .5, square: .8 }[s.type] + 'px';
     });
-    Events.on(render, 'beforeRender', () => bodies.forEach(b => b.render.fillStyle = accent));
+    const skins = bodies.map((b, i) => {
+      const t = specs[i].type, size = sizeOf(specs[i], w, h), d = document.createElement('div');
+      d.className = `glass ${t}${specs[i].page ? ' big' : ''}`;
+      if (t === 'triangle') d.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${TRI}" fill="url(#glassFill)" stroke="rgba(255,255,255,.75)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
+      d.style.width = d.style.height = (t === 'diamond' ? size / Math.SQRT2 : size) + 'px';
+      box.insertBefore(d, canvas); // 캔버스(큰 그림)와 글 아래에 깔림
+      b.render.visible = false;
+      return d;
+    });
     // 글·그림을 도형을 그린 바로 그 프레임에 맞춰 놓아 어긋나지 않게 함
     const page = box.querySelector('.pagesrc'), ctx = render.context;
     Events.on(render, 'afterRender', () => specs.forEach((s, i) => {
       const b = bodies[i], el = labels[s.label];
       if (el) el.style.transform = `translate(${b.position.x}px, ${b.position.y}px) translate(-50%, -50%)`;
-      if (s.page && page && page.complete && page.naturalWidth) drawPage(ctx, b, page);
+      skins[i].style.transform = `translate(${b.position.x}px, ${b.position.y}px) translate(-50%, -50%)` + (s.type === 'circle' ? '' : ` rotate(${b.angle}rad)`);
+      if (s.page && page && page.complete && page.naturalWidth) drawPage(ctx, b, page, ROUND[s.type]);
     }));
     if (canDrag) {
       const mouse = Mouse.create(canvas);
@@ -603,7 +665,7 @@
     const drop = () => {
       dropped = true;
       specs.forEach((s, i) => {
-        const add = () => { if (spring) bodies[i].home = { x: s.x * w, y: (s.y ?? .5) * h }; Composite.add(engine.world, bodies[i]); if (s.label !== undefined) labels[s.label].classList.add('show'); };
+        const add = () => { if (spring) bodies[i].home = { x: s.x * w, y: (s.y ?? .5) * h }; Composite.add(engine.world, bodies[i]); skins[i].classList.add('show'); if (s.label !== undefined) labels[s.label].classList.add('show'); };
         reduce ? add() : setTimeout(add, (box.closest('.hero') ? INTRO_MS : 0) + (s.delay || 150)); // 첫 화면 도형은 인트로가 끝난 뒤 떨어짐
       });
       if (reduce) for (let i = 0; i < 400; i++) Engine.update(engine, 1000 / 60); // 움직임 줄이기: 다 떨어진 상태로 시작
