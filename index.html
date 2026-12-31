@@ -183,6 +183,12 @@
   [data-theme="light"] :is(#about, #closing) .card h3, [data-theme="light"] #closing h2, [data-theme="light"] .stats b { color: var(--accent); }
   h2.sub { margin: 110px 0 24px; color: var(--accent); font-size: clamp(18px, 1.8vw, 24px); }
   .skills .chips { justify-content: center; }
+  .edu { text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0 24px; }
+  .edu .k { color: var(--accent); font-size: 15px; font-weight: 700; }
+  .edu h3 { margin: 6px 0 2px; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; }
+  .edu h3 .chip { font-size: 12px; vertical-align: .2em; margin-left: 4px; }
+  .edu p { margin: 0; color: var(--muted); font-size: 15px; }
+  .edu .chips { justify-content: center; margin-top: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; font-size: 13px; }
   .chip.on { background: var(--glass-bg); color: var(--on-accent); border-color: rgba(255,255,255,.6); box-shadow: inset 0 2px 1px rgba(255,255,255,.45), 0 8px 18px -10px color-mix(in srgb, var(--accent) 70%, transparent); font-weight: 700; }
@@ -391,6 +397,13 @@
         <div><b>약 440개</b><span>본인 커밋 · 5개 저장소 합계</span></div>
         <div><b>~60%</b><span>GATE_4 참여도 · 커밋 기준</span></div>
         <div><b>1</b><span>실제 운영 중인 개인 서비스</span></div>
+      </div>
+      <h2 class="sub">EDUCATION</h2>
+      <div class="edu">
+        <div class="k">K-디지털 트레이닝</div>
+        <h3>기업맞춤형 AI+X 융복합 인재 양성 과정 <span class="chip">수료</span></h3>
+        <p>(주)한국능률협회컨설팅</p>
+        <div class="chips"><span class="chip on">104일</span><span class="chip">2026.08 ~ 2027.01</span></div>
       </div>
       <h2 class="sub">기술 스택</h2>
       <dl class="skills">
