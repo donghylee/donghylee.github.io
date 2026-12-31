@@ -243,7 +243,7 @@
   .note .num { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
   .note .num b { display: block; font: 900 28px/1.1 var(--display); }
   .note .num span { font-size: 13px; }
-  .note .btn { border-color: #2a2a2a; color: #333333; border-radius: 10px; min-width: 8.5em; text-align: center; margin: 12px 4px 0; } /* 서비스 열기·GitHub 두 버튼을 같은 폭으로 나란히 */ /* 다른 링크 버튼과 같은 둥근 모서리 */
+  .note .btn { border-color: #2a2a2a; color: #333333; border-radius: 10px; min-width: 8.5em; text-align: center; margin: 12px 4px 0; } /* 페이지 열기·GitHub 두 버튼을 같은 폭으로 나란히 */ /* 다른 링크 버튼과 같은 둥근 모서리 */
   .note:nth-of-type(3n+1) { --r: -2.5deg; } .note:nth-of-type(3n+2) { --r: 1.8deg; } .note:nth-of-type(3n) { --r: -1deg; }
   .tape { flex: none; position: relative; margin: 0; display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--fg); box-shadow: 8px 8px 0 var(--accent); rotate: var(--r, 2deg); opacity: 0; transform: translateY(-50px) scale(1.08); transition: opacity .45s, transform .5s cubic-bezier(.3,1.5,.5,1); }
   .tape::before { content: attr(data-tag); position: absolute; top: -18px; right: -22px; z-index: 2; padding: 6px 22px 6px 12px; background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--on-accent); font: 900 12px var(--display); letter-spacing: .06em; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); rotate: -10deg; }
@@ -446,7 +446,7 @@
         <figure data-tag="PLAN:J" class="tape"><img src="img/pj_r3.jpg" alt="여러 날 여행 저장 화면"><figcaption>여러 날 여행으로 저장</figcaption></figure>
         <figure data-tag="PLAN:J" class="tape"><img src="img/pj_r4.jpg" alt="커뮤니티 피드 화면"><figcaption>커뮤니티 · 팔로잉 피드</figcaption></figure>
         <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>혼자 만들어도<br>무너지지 않게</h3><p>기능이 늘수록 예전 기능이 깨지기 쉬워서, 자주 깨지던 부분마다 검사 스크립트를 만들어 두고 배포 전에 돌립니다.</p></div></div></div>
-        <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>직접 써 보기</h3><p class="one">React · TypeScript · Supabase<span class="pc"> · </span><br class="mo">PWA · Vercel · 커밋 약 99개</p><div class="btns"><a class="btn" href="https://trabel-1.vercel.app" target="_blank" rel="noopener">서비스 열기 ↗</a><a class="btn" href="https://github.com/donghylee/trabel_1" target="_blank" rel="noopener">GitHub ↗</a></div></div></div></div>
+        <div class="stage mini"><div class="world" data-shapes='[{"type":"auto","label":0,"fixed":true}]'><canvas aria-hidden="true"></canvas><div class="label say"><h3>직접 써 보기</h3><p class="one">React · TypeScript · Supabase<span class="pc"> · </span><br class="mo">PWA · Vercel · 커밋 약 99개</p><div class="btns"><a class="btn" href="https://trabel-1.vercel.app" target="_blank" rel="noopener">앱 열기 ↗</a><a class="btn" href="https://github.com/donghylee/trabel_1" target="_blank" rel="noopener">GitHub ↗</a></div></div></div></div>
       </div>
     </div>
   </section>
@@ -500,15 +500,15 @@
     <div class="wrap board">
       <article id="air4">
         <figure data-tag="4IR AIR4" class="tape" style="margin:0"><img src="img/ml_home.jpg" alt="4IR AIR4 통합 요약 화면"><figcaption>통합 요약 화면</figcaption></figure>
-        <div class="note"><h3>4IR AIR4 · 항공 데이터 머신러닝</h3><p class="meta">팀 프로젝트(팀장) · 본인 커밋 약 100개 / 120<br>2026.11.02 – 11.30</p><p class="desc">8개 분야의 분석·예측과 인천공항 지연 예보를 맡고, 4명의 화면을 앱 하나로 묶었습니다.</p><div class="btns"><a class="btn" href="https://aeroinsight-4ir-air4.streamlit.app" target="_blank" rel="noopener">서비스 열기 ↗</a><a class="btn" href="https://github.com/4ir-air4/4ir_air4" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+        <div class="note"><h3>4IR AIR4 · 항공 데이터 머신러닝</h3><p class="meta">팀 프로젝트(팀장) · 본인 커밋 약 100개 / 120<br>2026.11.02 – 11.30</p><p class="desc">8개 분야의 분석·예측과 인천공항 지연 예보를 맡고, 4명의 화면을 앱 하나로 묶었습니다.</p><div class="btns"><a class="btn" href="https://aeroinsight-4ir-air4.streamlit.app" target="_blank" rel="noopener">페이지 열기 ↗</a><a class="btn" href="https://github.com/4ir-air4/4ir_air4" target="_blank" rel="noopener">GitHub ↗</a></div></div>
       </article>
       <article id="movie">
         <figure data-tag="MOVIE" class="tape" style="margin:0"><img src="img/movie_payment.jpg" alt="부귀영화 결제 화면"><figcaption>토스페이먼츠 결제</figcaption></figure>
-        <div class="note"><h3>부귀영화 · 영화 예매</h3><p class="meta">팀 프로젝트(팀원) · 본인 커밋 약 45개 / 194<br>2026.09.15 – 10.07</p><p class="desc">결제·스토어·상세를 맡고, CSRF 보호와 좌석 중복 예약 방지를 더했습니다.</p><div class="btns"><a class="btn" href="https://ldh-py312.onrender.com" target="_blank" rel="noopener">서비스 열기 ↗</a><a class="btn" href="https://github.com/donghylee/movie" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+        <div class="note"><h3>부귀영화 · 영화 예매</h3><p class="meta">팀 프로젝트(팀원) · 본인 커밋 약 45개 / 194<br>2026.09.15 – 10.07</p><p class="desc">결제·스토어·상세를 맡고, CSRF 보호와 좌석 중복 예약 방지를 더했습니다.</p><div class="btns"><a class="btn" href="https://ldh-py312.onrender.com" target="_blank" rel="noopener">페이지 열기 ↗</a><a class="btn" href="https://github.com/donghylee/movie" target="_blank" rel="noopener">GitHub ↗</a></div></div>
       </article>
       <article id="book">
         <figure data-tag="FIRST PAGE" class="tape" style="margin:0"><img src="img/book_main.jpg" alt="도서 쇼핑몰 클론 메인 화면"><figcaption>처음 만든 웹 페이지</figcaption></figure>
-        <div class="note"><h3>도서 쇼핑몰 클론</h3><p class="meta">개인 프로젝트 · 커밋 약 15개<br>2026.09.01 – 09.11</p><p class="desc">HTML·CSS·JS로 메인·상세 2쪽을 만들고 카카오 책 검색 API를 붙인 첫 과제입니다.</p><div class="btns"><a class="btn" href="https://donghylee.github.io/YES24_BOOK/" target="_blank" rel="noopener">서비스 열기 ↗</a><a class="btn" href="https://github.com/donghylee/YES24_BOOK" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+        <div class="note"><h3>도서 쇼핑몰 클론</h3><p class="meta">개인 프로젝트 · 커밋 약 15개<br>2026.09.01 – 09.11</p><p class="desc">HTML·CSS·JS로 메인·상세 2쪽을 만들고 카카오 책 검색 API를 붙인 첫 과제입니다.</p><div class="btns"><a class="btn" href="https://donghylee.github.io/YES24_BOOK/" target="_blank" rel="noopener">페이지 열기 ↗</a><a class="btn" href="https://github.com/donghylee/YES24_BOOK" target="_blank" rel="noopener">GitHub ↗</a></div></div>
       </article>
     </div>
   </section>
